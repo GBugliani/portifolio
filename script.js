@@ -8,9 +8,6 @@
   const pages = [...document.querySelectorAll(".page")];
   const navLinks = [...document.querySelectorAll(".navigation a")];
   const projectsList = document.querySelector(".projects-copy");
-  const scrollHint = document.querySelector(".projects-scroll-hint");
-  const siteLoader = document.querySelector(".site-loader");
-  const loaderStartedAt = performance.now();
   let currentSection = sectionFromLocation();
   let transitionId = 0;
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -60,37 +57,17 @@
     }
   }
 
-  function dismissLoader() {
-    if (!siteLoader || siteLoader.classList.contains("is-leaving")) return;
-    const minimumDisplayTime = reducedMotion ? 0 : 2400;
-    const waitForMinimum = Math.max(0, minimumDisplayTime - (performance.now() - loaderStartedAt));
-    window.setTimeout(() => {
-      if (!siteLoader.isConnected || siteLoader.classList.contains("is-leaving")) return;
-      siteLoader.classList.add("is-leaving");
-      window.setTimeout(() => {
-        siteLoader.remove();
-        root.classList.remove("has-loader");
-      }, reducedMotion ? 0 : 950);
-    }, waitForMinimum);
-  }
-
-  if (siteLoader) {
-    if (document.readyState === "complete") dismissLoader();
-    else window.addEventListener("load", dismissLoader, { once: true });
-  }
-
-  function updateProjectsScrollHint() {
+  function updateProjectScrollEdges() {
     if (!projectsList) return;
-    const canScroll = projectsList.scrollHeight > projectsList.clientHeight + 2;
     const hasItemsAbove = projectsList.scrollTop > 2;
     const hasItemsBelow = projectsList.scrollTop + projectsList.clientHeight < projectsList.scrollHeight - 2;
-    projectsList.classList.toggle("has-items-above", canScroll && hasItemsAbove);
-    projectsList.classList.toggle("has-items-below", canScroll && hasItemsBelow);
-    if (scrollHint) scrollHint.hidden = !canScroll || hasItemsAbove;
+    projectsList.classList.toggle("has-items-above", hasItemsAbove);
+    projectsList.classList.toggle("has-items-below", hasItemsBelow);
   }
 
-  projectsList?.addEventListener("scroll", updateProjectsScrollHint, { passive: true });
-  window.addEventListener("resize", updateProjectsScrollHint, { passive: true });
+  projectsList?.addEventListener("scroll", updateProjectScrollEdges, { passive: true });
+  projectsList?.addEventListener("toggle", updateProjectScrollEdges, { capture: true });
+  window.addEventListener("resize", updateProjectScrollEdges, { passive: true });
 
   document.querySelectorAll(".code-backdrop__text code").forEach((element) => {
     const fullText = element.textContent.trim();
@@ -147,7 +124,6 @@
 
     const previousPage = pages.find((page) => page.id === currentSection);
     const token = ++transitionId;
-    if (sectionId === "projects") nextPage.querySelector(".projects-copy")?.scrollTo({ top: 0 });
     currentSection = sectionId;
     navLinks.forEach((link) => {
       const active = link.dataset.section === sectionId;
@@ -172,7 +148,10 @@
       page.hidden = !active;
       page.classList.toggle("active", active);
     });
-    if (sectionId === "projects") updateProjectsScrollHint();
+    if (sectionId === "projects") {
+      projectsList?.scrollTo({ top: 0 });
+      updateProjectScrollEdges();
+    }
     nextPage.focus({ preventScroll: true });
     const incoming = nextPage.querySelector(".page-copy");
     if (incoming && !reducedMotion) {
@@ -218,6 +197,6 @@
       if (active) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
     });
-    if (initialPage.id === "projects") updateProjectsScrollHint();
+    if (initialPage.id === "projects") updateProjectScrollEdges();
   }
 })();

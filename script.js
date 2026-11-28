@@ -3,7 +3,7 @@
 
   const root = document.documentElement;
   const sitePages = JSON.parse(document.querySelector("#site-pages").textContent);
-  const siteOrigin = "https://guilhermebugliani-dev.vercel.app";
+  const siteOrigin = "https://guilhermebugliani.me";
   const isLocalFile = location.protocol === "file:";
   const pages = [...document.querySelectorAll(".page")];
   const navLinks = [...document.querySelectorAll(".navigation a")];

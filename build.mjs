@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 // Each route is exported with its own visible section and metadata before JS runs.
 const root = new URL("./", import.meta.url);
 const output = new URL("./dist/", root);
-const origin = "https://guilhermebugliani-dev.vercel.app";
+const origin = "https://guilhermebugliani.me";
 const source = await readFile(new URL("index.html", root), "utf8");
 const routes = JSON.parse(source.match(/<script type="application\/json" id="site-pages">([\s\S]*?)<\/script>/)[1]);
 const structuredData = JSON.parse(source.match(/<script type="application\/ld\+json" id="structured-data">([\s\S]*?)<\/script>/)[1]);

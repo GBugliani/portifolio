@@ -9,7 +9,7 @@ Ao abrir `index.html` diretamente como arquivo, o menu usa fragmentos (`#project
 Depois da publicação:
 
 1. Confirme que a página inicial, `/projetos`, `/sobre`, `/contato`, `/robots.txt` e `/sitemap.xml` abrem sem autenticação e sem erro.
-2. No Google Search Console, adicione a propriedade de prefixo de URL `https://guilhermebugliani-dev.vercel.app/` e conclua a verificação de propriedade. Caso use uma meta tag de verificação, inclua o token fornecido pelo Google no `<head>` de `index.html` e publique novamente. O build preserva essa tag.
+2. Use a propriedade de domínio guilhermebugliani.me no Google Search Console e mantenha o registro TXT de verificação no DNS.
 3. Envie `sitemap.xml` na seção Sitemaps do Search Console.
 4. Inspecione o endereço da página inicial, teste a URL publicada e solicite indexação. Repita para as páginas internas se necessário.
 5. Acompanhe os relatórios de indexação e desempenho para as buscas por seu nome. Uma ausência nas buscas, por si só, não confirma o motivo; o Search Console mostra se o Google conhece a URL e eventuais obstáculos.
